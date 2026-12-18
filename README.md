@@ -19,8 +19,6 @@ Bu projede tek bir veteriner kliniğinin hizmetlerini, veteriner hekimlerini, ev
 
 ## 3. Kurulum ve çalıştırma
 
-Bilgisayarda .NET 10 SDK kurulu olmalıdır. MacBook M serisi için SDK'nın macOS Arm64 sürümü kullanılabilir.
-
 Projenin kök dizininde terminal açılarak aşağıdaki komutlar çalıştırılır:
 
 ```bash
