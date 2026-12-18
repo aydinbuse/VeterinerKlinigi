@@ -22,8 +22,8 @@ Bu projede tek bir veteriner kliniğinin hizmetlerini, veteriner hekimlerini, ev
 Projenin kök dizininde terminal açılarak aşağıdaki komutlar çalıştırılır:
 
 ```bash
-dotnet restore
-dotnet run --urls http://localhost:5050
+dotnet restore VeterinerKlinigi.csproj
+dotnet run --project VeterinerKlinigi.csproj --urls http://localhost:5050
 ```
 
 Tarayıcıda http://localhost:5050 adresi açılır. İlk çalıştırmada EF Core migration otomatik uygulanır, SQLite veritabanı ve gerekli roller oluşturulur. Örnek klinik ve üç hizmet de başlangıçta eklenir.
@@ -131,19 +131,29 @@ Formlarda Data Annotations ve jQuery Validation ile istemci ve sunucu doğrulama
 
 ## 6. Ekran görüntüleri
 
-### 6.1 Ana sayfa
+### 6.1 Admin paneli
 
-### 6.2 Üye olma ve giriş ekranı
+![Admin paneli](docs/ekrangoruntuleri/admin_paneli.png)
 
-### 6.3 Admin paneli ve hizmet yönetimi
+### 6.2 Üyenin evcil hayvanları
 
-### 6.4 Klinik çalışma saatleri ve veteriner tanımlama
+![Üyenin evcil hayvanları](docs/ekrangoruntuleri/hayvan_liste.png)
 
-### 6.5 Evcil hayvan ve aşı kayıtları
+### 6.3 Randevu oluşturma ve uygun saatler
 
-### 6.6 Randevu oluşturma ve çakışma uyarısı
+![Randevu oluşturma ve uygun saatler](docs/ekrangoruntuleri/randevu_alma.png)
 
-### 6.7 Veteriner randevu onaylama ve muayene notu
+### 6.4 Çakışan randevu uyarısı
+
+![Çakışan randevu uyarısı](docs/ekrangoruntuleri/randevu_cakisma.png)
+
+### 6.5 Tamamlanan randevu ve muayene notu
+
+![Tamamlanan randevu ve muayene notu](docs/ekrangoruntuleri/tamamlanan_randevu.png)
+
+### 6.6 Aşı geçmişi ve sonraki doz tarihi
+
+![Aşı geçmişi ve sonraki doz tarihi](docs/ekrangoruntuleri/asi_kayitlari.png)
 
 ## 7. REST API
 
@@ -176,7 +186,9 @@ GET /api/asilar?hayvanAdi=Pamuk
 
 Başarılı isteklerde 200, hatalı tarih veya parametrede 400, bulunamayan veya üyeye ait olmayan hayvanda 404 ve yetkisiz kimliklerde 401/403 durum kodları kullanılır. Admin panelindeki ciro tablosu ve randevu formundaki uygun saatler API üzerinden jQuery ile alınır.
 
-### 7.1 API ekran görüntüsü
+### 7.1 Uygun saatler için JSON yanıtı
+
+![Uygun saatler API yanıtı](docs/ekrangoruntuleri/rest_api.png)
 
 ## 8. MCP sunucusu
 
@@ -193,7 +205,7 @@ MCP ucu Basic Authentication ile korunmaktadır. Yalnızca Üye rolündeki hesap
 MCP Inspector ile test etmek için Node.js kurulu olmalıdır. Uygulama çalışırken ayrı bir terminalde:
 
 ```bash
-npx @modelcontextprotocol/inspector
+npx @modelcontextprotocol/inspector@v1-latest
 ```
 
 Inspector tarayıcı arayüzünde transport olarak Streamable HTTP, URL olarak http://localhost:5050/mcp seçilir. Üye hesabının e-posta ve şifresi kullanılarak Authorization başlığı hazırlanır. Terminalde:
@@ -204,27 +216,25 @@ printf '%s' 'uye@example.com:ornekSifre' | base64
 
 Inspector Authentication/Headers bölümünde Header Name alanına Authorization, değerine Basic ve bir boşluktan sonra terminalde çıkan Base64 değer yazılır. Kendi deneme hesabının bilgileri kullanılmalıdır. Bağlantı kurulduktan sonra Tools bölümünde List Tools seçilerek üç araç görüntülenir.
 
-Örnek araç çağrıları (kimlikler sistemde oluşturulan kayıtlara göre değiştirilir; hayvan kimliği Evcil Hayvanlar, hizmet ve hekim kimlikleri admin listelerinde görülebilir):
+Aşağıdaki örneklerde test sırasında kullanılan kayıt numaraları ve tarihler yer alıyor. Yeni bir denemede kayıt numaraları ve uygun bir gelecek tarih seçilir.
 
-```json
-{"hizmetId": 1, "tarih": "2026-12-21"}
-```
+### 8.1 `uygun_saatler`
 
-```json
-{"hayvanAdi": "Pamuk"}
-```
+21 Aralık 2026 için 1 numaralı hizmet sorgulandığında uygun hekim ve saatler listelendi.
 
-```json
-{"hayvanId": 1, "hizmetId": 1, "hekimId": 1, "tarihSaat": "2026-12-21T11:00"}
-```
+![uygun_saatler aracının MCP Inspector ekranı](docs/ekrangoruntuleri/muesaitlik_mcp.png)
 
-### 8.1 MCP Inspector araç listesi
+### 8.2 `asi_takvimi`
 
-### 8.2 uygun_saatler çağrısı
+Sorgulanan hayvan için aşı kaydı bulunmadığından araç boş liste (`[]`) döndürdü.
 
-### 8.3 asi_takvimi çağrısı
+![asi_takvimi aracının MCP Inspector ekranı](docs/ekrangoruntuleri/asi_mcp.png)
 
-### 8.4 randevu_olustur çağrısı
+### 8.3 `randevu_olustur`
+
+Randevu isteğinde 2 numaralı hayvan, 1 numaralı hizmet ve 1 numaralı hekim seçildi. Ekranda çağrı parametreleri ve istek geçmişi görülüyor.
+
+![randevu_olustur aracının MCP Inspector ekranı](docs/ekrangoruntuleri/randevu_olustur_mcp.png)
 
 ## 9. Sonuç
 
