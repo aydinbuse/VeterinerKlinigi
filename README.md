@@ -3,7 +3,7 @@
 **Öğrenci numarası:** B251200350  
 **Adı soyadı:** Buse Aydın  
 **Ders grubu:** 1. Öğretim A Grubu  
-**GitHub bağlantısı:** GITHUB_BAGLANTISI_BURAYA
+**GitHub bağlantısı:** https://github.com/aydinbuse/VeterinerKlinigi
 
 ## 1. Projenin amacı
 
