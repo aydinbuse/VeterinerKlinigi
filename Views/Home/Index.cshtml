@@ -1,0 +1,28 @@
+@model List<Service>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var clinic = (Clinic)ViewBag.Clinic;
+}
+<section class="hero mb-4">
+    <h1>@clinic.Name</h1>
+    <p>Evcil hayvanlarınızın randevularını, aşılarını ve muayene geçmişini takip edebilirsiniz.</p>
+    <p class="mb-3"><strong>Çalışma saatleri:</strong> Pazartesi - @(clinic.SaturdayOpen ? "Cumartesi" : "Cuma") @clinic.OpensAt.ToString("HH:mm") - @clinic.ClosesAt.ToString("HH:mm")</p>
+    @if (User.IsInRole("Uye"))
+    {
+        <a asp-controller="Appointments" asp-action="Create" class="btn btn-primary">Randevu al</a>
+    }
+    else if (User.Identity?.IsAuthenticated != true)
+    {
+        <a asp-controller="Account" asp-action="Register" class="btn btn-primary">Üye ol</a>
+        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-secondary">Giriş yap</a>
+    }
+</section>
+<h2 class="mb-3">Hizmetlerimiz</h2>
+<div class="row g-3">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4"><div class="card h-100"><div class="card-body">
+            <h2>@item.Name</h2><p class="mb-1">@item.DurationMinutes dakika</p><p class="mb-0">@item.Price.ToString("0.00") TL</p>
+        </div></div></div>
+    }
+</div>

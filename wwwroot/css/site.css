@@ -1,0 +1,13 @@
+body { background: #f6f7f8; color: #263238; min-height: 100vh; }
+h1 { font-size: 1.8rem; margin-bottom: 1.25rem; }
+h2 { font-size: 1.25rem; }
+.form-panel { max-width: 660px; }
+.table { background: white; }
+.table td, .table th { vertical-align: middle; }
+.field-validation-error, .validation-summary-errors { color: #b02a37; }
+.page-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 1rem; }
+.page-heading h1 { margin: 0; }
+form.inline { display: inline-block; }
+.hero { background: white; border: 1px solid #dee2e6; border-radius: 6px; padding: 2rem; }
+.btn-primary { background: #386555; border-color: #386555; }
+.btn-primary:hover { background: #294e41; border-color: #294e41; }

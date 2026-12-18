@@ -1,0 +1,15 @@
+@model Clinic
+@{ ViewData["Title"] = "Klinik bilgileri"; }
+<div class="form-panel card card-body">
+<h1>Klinik bilgileri</h1>
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+    <input asp-for="Id" type="hidden" />
+    <div class="mb-3"><label asp-for="Name" class="form-label">Klinik adı</label><input asp-for="Name" class="form-control"   /><span asp-validation-for="Name" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="OpensAt" class="form-label">Açılış</label><input asp-for="OpensAt" class="form-control" type="time" required /><span asp-validation-for="OpensAt" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="ClosesAt" class="form-label">Kapanış</label><input asp-for="ClosesAt" class="form-control" type="time" required /><span asp-validation-for="ClosesAt" class="text-danger"></span></div>
+    <div class="form-check mb-3"><input asp-for="SaturdayOpen" class="form-check-input" /><label asp-for="SaturdayOpen" class="form-check-label">Cumartesi açık</label></div>
+    <button class="btn btn-primary" type="submit">Kaydet</button>
+    <a asp-controller="Home" asp-action="Admin" class="btn btn-outline-secondary">Geri</a>
+</form>
+</div>

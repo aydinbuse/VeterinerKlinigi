@@ -1,0 +1,15 @@
+@model Vaccine
+@{ ViewData["Title"] = "Aşı bilgileri"; }
+<div class="form-panel card card-body">
+<h1>Aşı bilgileri</h1>
+<form asp-action="Save" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+    <input asp-for="Id" type="hidden" />
+    <div class="mb-3"><label asp-for="PetId" class="form-label">Evcil hayvan</label><select asp-for="PetId" asp-items="ViewBag.Pets" class="form-select" required><option value="">Seçiniz</option></select><span asp-validation-for="PetId" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Name" class="form-label">Aşı adı</label><input asp-for="Name" class="form-control"   /><span asp-validation-for="Name" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="GivenDate" class="form-label">Yapıldığı tarih</label><input asp-for="GivenDate" class="form-control" type="date" required /><span asp-validation-for="GivenDate" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="NextDate" class="form-label">Sonraki doz tarihi</label><input asp-for="NextDate" class="form-control" type="date" required /><span asp-validation-for="NextDate" class="text-danger"></span></div>
+    <button class="btn btn-primary" type="submit">Kaydet</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Geri</a>
+</form>
+</div>

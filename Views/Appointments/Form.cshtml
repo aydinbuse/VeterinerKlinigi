@@ -1,0 +1,39 @@
+@model AppointmentForm
+@{ ViewData["Title"] = "Randevu bilgileri"; }
+<div class="form-panel card card-body">
+<h1>Randevu bilgileri</h1>
+<form asp-action="Save" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+    <input asp-for="Id" type="hidden" />
+    <div class="mb-3"><label asp-for="PetId" class="form-label">Evcil hayvan</label><select asp-for="PetId" asp-items="ViewBag.Pets" class="form-select" required><option value="">Seçiniz</option></select><span asp-validation-for="PetId" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="ServiceId" class="form-label">Hizmet</label><select asp-for="ServiceId" asp-items="ViewBag.Services" class="form-select" required><option value="">Seçiniz</option></select><span asp-validation-for="ServiceId" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="DoctorId" class="form-label">Veteriner hekim</label><select asp-for="DoctorId" asp-items="ViewBag.Doctors" class="form-select" required><option value="">Seçiniz</option></select><span asp-validation-for="DoctorId" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Start" class="form-label">Randevu tarihi ve saati</label><input asp-for="Start" class="form-control" type="datetime-local" required /><span asp-validation-for="Start" class="text-danger"></span></div>
+    <button type="button" id="find-slots" class="btn btn-outline-primary mb-3">Uygun saatleri göster</button>
+    <div id="slots" class="mb-3"></div>
+    <button class="btn btn-primary" type="submit">Kaydet</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Geri</a>
+</form>
+</div>
+
+@section Scripts {
+<script>
+    $("#find-slots").on("click", function () {
+        const service = $("#ServiceId").val();
+        const date = $("#Start").val().slice(0, 10);
+        const list = $("#slots").empty();
+        if (!service || !date) { list.text("Önce hizmet ve tarih seçiniz."); return; }
+        $.getJSON("/api/uygun-saatler", { hizmetId: service, tarih: date }, function (rows) {
+            if (!rows.length) list.text("Bu tarihte uygun saat bulunamadı.");
+            rows.forEach(function (row) {
+                $("<button>").attr("type", "button").addClass("btn btn-sm btn-outline-secondary me-1 mb-1")
+                    .text(row.doctorName + " " + row.start.slice(11, 16))
+                    .on("click", function () {
+                        $("#DoctorId").val(row.doctorId);
+                        $("#Start").val(row.start.slice(0, 16));
+                    }).appendTo(list);
+            });
+        }).fail(function () { list.text("Uygun saatler alınamadı."); });
+    });
+</script>
+}

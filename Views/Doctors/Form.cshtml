@@ -1,0 +1,21 @@
+@model DoctorForm
+@{ ViewData["Title"] = "Veteriner bilgileri"; }
+<div class="form-panel card card-body">
+<h1>Veteriner bilgileri</h1>
+<form asp-action="Save" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+    <input asp-for="Id" type="hidden" />
+    <div class="mb-3"><label asp-for="Name" class="form-label">Ad soyad</label><input asp-for="Name" class="form-control"   /><span asp-validation-for="Name" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Specialty" class="form-label">Uzmanlık alanı</label><input asp-for="Specialty" class="form-control"   /><span asp-validation-for="Specialty" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Email" class="form-label">E-posta</label><input asp-for="Email" class="form-control" type="email"  /><span asp-validation-for="Email" class="text-danger"></span></div>
+@if (Model.Id == 0) {
+    <div class="mb-3"><label asp-for="Password" class="form-label">İlk giriş şifresi</label><input asp-for="Password" class="form-control" type="password" minlength="6" required /><span asp-validation-for="Password" class="text-danger"></span></div>
+}
+    <div class="mb-3"><label asp-for="StartsAt" class="form-label">Başlangıç saati</label><input asp-for="StartsAt" class="form-control" type="time" required /><span asp-validation-for="StartsAt" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="EndsAt" class="form-label">Bitiş saati</label><input asp-for="EndsAt" class="form-control" type="time" required /><span asp-validation-for="EndsAt" class="text-danger"></span></div>
+    <div class="form-check mb-3"><input asp-for="WorksSaturday" class="form-check-input" /><label asp-for="WorksSaturday" class="form-check-label">Cumartesi çalışır</label></div>
+    <div class="mb-3"><label asp-for="ServiceIds" class="form-label">Verdiği hizmetler (birden fazla seçilebilir)</label><select asp-for="ServiceIds" asp-items="ViewBag.Services" class="form-select" multiple required></select><span asp-validation-for="ServiceIds" class="text-danger"></span></div>
+    <button class="btn btn-primary" type="submit">Kaydet</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Geri</a>
+</form>
+</div>

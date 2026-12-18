@@ -1,0 +1,14 @@
+@model Service
+@{ ViewData["Title"] = "Hizmet bilgileri"; }
+<div class="form-panel card card-body">
+<h1>Hizmet bilgileri</h1>
+<form asp-action="Save" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+    <input asp-for="Id" type="hidden" />
+    <div class="mb-3"><label asp-for="Name" class="form-label">Hizmet adı</label><input asp-for="Name" class="form-control"   /><span asp-validation-for="Name" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="DurationMinutes" class="form-label">Süre (dakika)</label><input asp-for="DurationMinutes" class="form-control" type="number" min="5" max="480" required /><span asp-validation-for="DurationMinutes" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Price" class="form-label">Ücret (TL)</label><input asp-for="Price" class="form-control" type="number" min="0" step="0.01" required /><span asp-validation-for="Price" class="text-danger"></span></div>
+    <button class="btn btn-primary" type="submit">Kaydet</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Geri</a>
+</form>
+</div>

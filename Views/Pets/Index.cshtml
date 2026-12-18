@@ -1,0 +1,9 @@
+@model List<Pet>
+@{ ViewData["Title"] = "Evcil Hayvanlar"; }
+<div class="page-heading"><h1>Evcil Hayvanlar</h1>@if (User.IsInRole("Uye")) { <a class="btn btn-primary" asp-action="Create">Yeni kayıt</a> }</div>
+<div class="table-responsive"><table class="table table-bordered table-hover"><thead><tr><th>Id</th><th>Ad</th><th>Tür</th><th>Irk</th><th>Doğum tarihi</th><th>Kilo (kg)</th><th>Sahibi</th><th>İşlemler</th></tr></thead><tbody>
+@foreach (var item in Model) {
+<tr><td>@item.Id</td><td>@item.Name</td><td>@item.Species</td><td>@item.Breed</td><td>@item.BirthDate.ToString("dd.MM.yyyy")</td><td>@item.Weight</td><td>@item.Owner?.Email</td><td>@if (!User.IsInRole("Veteriner")) { <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@item.Id">Düzenle</a> <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="inline confirm-delete"><button class="btn btn-sm btn-outline-danger">Sil</button></form> }</td></tr>
+}
+</tbody></table></div>
+@if (Model.Count == 0) { <p>Henüz kayıt bulunmuyor.</p> }

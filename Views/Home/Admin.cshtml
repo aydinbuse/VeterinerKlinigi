@@ -1,0 +1,22 @@
+@{ ViewData["Title"] = "Admin Paneli"; }
+<h1>Admin Paneli</h1>
+<div class="row g-3 mb-4">
+    @foreach (var item in new[] { ("Clinic", "Edit", "Klinik çalışma saatleri"), ("Services", "Index", "Hizmet yönetimi"), ("Doctors", "Index", "Veteriner yönetimi"), ("Pets", "Index", "Hayvan kayıtları"), ("Vaccines", "Index", "Aşı kayıtları"), ("Appointments", "Index", "Randevu yönetimi") })
+    {
+        <div class="col-md-4"><a class="card card-body text-decoration-none text-dark" asp-controller="@item.Item1" asp-action="@item.Item2">@item.Item3</a></div>
+    }
+</div>
+<h2>Hizmete göre tamamlanan randevu ve ciro</h2>
+<div class="table-responsive">
+    <table class="table table-bordered"><thead><tr><th>Hizmet</th><th>Randevu sayısı</th><th>Ciro (TL)</th></tr></thead><tbody id="report"></tbody></table>
+</div>
+@section Scripts {
+<script>
+    $.getJSON("/api/rapor", function (data) {
+        if (!data.length) $("#report").append($("<tr>").append($("<td>").attr("colspan", 3).text("Henüz tamamlanan randevu yok.")));
+        data.forEach(function (r) {
+            $("#report").append($("<tr>").append($("<td>").text(r.hizmet), $("<td>").text(r.randevuSayisi), $("<td>").text(r.ciro.toFixed(2))));
+        });
+    }).fail(function () { $("#report").text("Rapor alınamadı."); });
+</script>
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Veteriner Kliniği</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">Veteriner Kliniği</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-label="Menü"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navigation">
+            <div class="navbar-nav me-auto">
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="nav-link" asp-controller="Home" asp-action="Admin">Admin Paneli</a>
+                    <a class="nav-link" asp-controller="Services" asp-action="Index">Hizmetler</a>
+                    <a class="nav-link" asp-controller="Doctors" asp-action="Index">Hekimler</a>
+                }
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="nav-link" asp-controller="Pets" asp-action="Index">Evcil Hayvanlar</a>
+                    <a class="nav-link" asp-controller="Vaccines" asp-action="Index">Aşılar</a>
+                    <a class="nav-link" asp-controller="Appointments" asp-action="Index">Randevular</a>
+                }
+            </div>
+            <div class="navbar-nav align-items-lg-center">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span class="navbar-text small me-3">@User.Identity.Name</span>
+                    <form asp-controller="Account" asp-action="Logout" method="post"><button class="btn btn-outline-light btn-sm">Çıkış yap</button></form>
+                }
+                else
+                {
+                    <a class="nav-link" asp-controller="Account" asp-action="Login">Giriş yap</a>
+                    <a class="nav-link" asp-controller="Account" asp-action="Register">Üye ol</a>
+                }
+            </div>
+        </div>
+    </div>
+</nav>
+<main class="container mb-5">
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-warning">@TempData["Error"]</div>
+    }
+    @RenderBody()
+</main>
+<footer class="border-top py-3 text-muted"><div class="container small">Veteriner Kliniği Randevu ve Hasta Takip Sistemi</div></footer>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/js/site.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
